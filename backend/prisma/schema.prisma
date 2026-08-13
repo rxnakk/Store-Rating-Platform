@@ -1,0 +1,56 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model ratings {
+  id         Int       @id @default(autoincrement())
+  user_id    Int
+  store_id   Int
+  rating     Int       @db.TinyInt
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  updated_at DateTime? @default(now()) @db.Timestamp(0)
+  stores     stores    @relation(fields: [store_id], references: [id], onDelete: Cascade, map: "fk_rating_store")
+  users      users     @relation(fields: [user_id], references: [id], onDelete: Cascade, map: "fk_rating_user")
+
+  @@unique([user_id, store_id], map: "unique_user_store_rating")
+  @@index([store_id], map: "fk_rating_store")
+}
+
+model stores {
+  id         Int       @id @default(autoincrement())
+  name       String    @db.VarChar(60)
+  email      String    @unique(map: "email") @db.VarChar(255)
+  address    String    @db.VarChar(400)
+  owner_id   Int
+  created_at DateTime? @default(now()) @db.Timestamp(0)
+  updated_at DateTime? @default(now()) @db.Timestamp(0)
+  ratings    ratings[]
+  users      users     @relation(fields: [owner_id], references: [id], map: "fk_store_owner")
+
+  @@index([owner_id], map: "fk_store_owner")
+}
+
+model users {
+  id         Int        @id @default(autoincrement())
+  name       String     @db.VarChar(60)
+  email      String     @unique(map: "email") @db.VarChar(255)
+  password   String     @db.VarChar(255)
+  address    String     @db.VarChar(400)
+  role       users_role @default(USER)
+  created_at DateTime?  @default(now()) @db.Timestamp(0)
+  updated_at DateTime?  @default(now()) @db.Timestamp(0)
+  ratings    ratings[]
+  stores     stores[]
+}
+
+enum users_role {
+  ADMIN
+  USER
+  STORE_OWNER
+}

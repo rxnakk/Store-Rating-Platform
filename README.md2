@@ -1,0 +1,221 @@
+# Store Rating Platform
+
+A full-stack web application that allows users to discover and rate stores, store owners to manage their stores, and administrators to manage users, stores, and ratings.
+
+## Features
+
+### Authentication
+
+* User registration and login
+* JWT-based authentication
+* Role-based access control
+* Three user roles:
+
+  * `ADMIN`
+  * `USER`
+  * `STORE_OWNER`
+* Protected routes
+* Logout functionality
+
+### User
+
+* View available stores
+* Search stores
+* View store details and ratings
+* Submit ratings from 1–5 stars
+* Update existing ratings
+* View personal rating for each store
+
+### Store Owner
+
+* Create and manage stores
+* View store information
+* View average store rating
+* View total ratings
+* View customer ratings
+
+### Administrator
+
+* View and manage users
+* View and manage stores
+* View ratings
+* View platform statistics
+* Role-based administrative access
+
+## Tech Stack
+
+### Backend
+
+* NestJS
+* TypeScript
+* Prisma ORM
+* MySQL
+* JWT
+* bcrypt
+
+### Frontend
+
+* React
+* Vite
+* JavaScript
+* Axios
+* React Router DOM
+* CSS
+
+## Project Structure
+
+```text
+store-rating-platform/
+│
+├── backend/
+│   ├── src/
+│   ├── prisma/
+│   ├── package.json
+│   └── ...
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── ...
+│
+└── README.md
+```
+
+## API
+
+Backend runs on:
+
+```text
+http://localhost:3000
+```
+
+### Authentication
+
+```text
+POST /auth/register
+POST /auth/login
+GET  /auth/profile
+```
+
+### Admin
+
+```text
+GET /admin/users
+GET /admin/stores
+GET /admin/ratings
+```
+
+### Store Owner
+
+```text
+POST /owner/stores
+GET  /owner/stores
+```
+
+### User
+
+```text
+GET  /user/stores
+POST /user/ratings
+```
+
+## Installation
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR_USERNAME/store-rating-platform.git
+cd store-rating-platform
+```
+
+### 2. Backend
+
+```bash
+cd backend
+npm install
+```
+
+Configure the environment variables in:
+
+```text
+.env
+```
+
+Then start the backend:
+
+```bash
+npm run start:dev
+```
+
+Backend:
+
+```text
+http://localhost:3000
+```
+
+### 3. Frontend
+
+Open another terminal:
+
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+Frontend:
+
+```text
+http://localhost:5173
+```
+
+## Database
+
+The project uses **MySQL** with **Prisma ORM**.
+
+The database connection is configured through the backend `.env` file.
+
+Do not commit `.env` files or database credentials to GitHub.
+
+## User Roles
+
+| Role        | Main Responsibilities            |
+| ----------- | -------------------------------- |
+| ADMIN       | Manage users, stores and ratings |
+| USER        | Browse stores and submit ratings |
+| STORE_OWNER | Create and manage stores         |
+
+## Authentication Flow
+
+```text
+User
+ │
+ ▼
+Login / Register
+ │
+ ▼
+JWT Authentication
+ │
+ ▼
+Role Detection
+ │
+ ├── ADMIN ────────► Admin Dashboard
+ │
+ ├── USER ─────────► User Dashboard
+ │
+ └── STORE_OWNER ──► Owner Dashboard
+```
+
+## Future Enhancements
+
+* Store approval workflow
+* Pending/approved/rejected store status
+* Advanced admin management
+* Improved analytics and reporting
+* Enhanced dashboard visualizations
+* Notifications and activity tracking
+
+## Project Purpose
+
+This project demonstrates a role-based full-stack Store Rating Platform with secure authentication, database management, REST APIs, and a React-based frontend.
